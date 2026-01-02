@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QKart Backend | Java</title>
+
+  <!-- Inter Font (Crio uses Inter-like font) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --crio-blue: #2563eb;
+      --crio-bg: #f5f7fb;
+      --card-bg: #ffffff;
+      --text-dark: #111827;
+      --text-muted: #6b7280;
+      --border-light: #e5e7eb;
+      --pill-bg: #eef2ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--crio-bg);
+      color: var(--text-dark);
+    }
+
+    /* ===== Header ===== */
+    .header {
+      background: #ffffff;
+      padding: 24px 48px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--crio-blue);
+    }
+
+    .header span {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ===== Layout ===== */
+    .wrapper {
+      max-width: 1200px;
+      margin: 32px auto;
+      display: flex;
+      gap: 28px;
+      padding: 0 24px;
+    }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      width: 260px;
+      position: sticky;
+      top: 24px;
+      height: fit-content;
+    }
+
+    .nav-item {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+
+    .nav-item.active {
+      background: var(--crio-blue);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-item:not(.active):hover {
+      background: #eaf0ff;
+    }
+
+    /* ===== Content ===== */
+    .content {
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--crio-blue);
+    }
+
+    .card p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-dark);
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 14px;
+    }
+
+    .card ul li {
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: var(--text-dark);
+    }
+
+    /* ===== Skills Pills ===== */
+    .skills {
+      margin-top: 16px;
+    }
+
+    .skill-pill {
+      display: inline-block;
+      background: var(--pill-bg);
+      color: #1e3a8a;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      margin: 6px 6px 0 0;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .wrapper {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+      }
+
+      .nav-item {
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>QKart Backend</h1>
+    <span>Java | Spring Boot · Sep 2024</span>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="wrapper">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="nav-item active">Overview</div>
+      <div class="nav-item">Set up application</div>
+      <div class="nav-item">Secure APIs & Login</div>
+      <div class="nav-item">Shopping Cart APIs</div>
+      <div class="nav-item">Checkout using TDD</div>
+      <div class="nav-item">Deploy Backend</div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <div class="card">
+        <h2>Overview</h2>
+        <p>
+          QKart is a scalable <strong>E-commerce backend application</strong>
+          built using <strong>Java and Spring Boot</strong>. It supports user
+          authentication, product management, shopping cart functionality,
+          and checkout workflows following industry best practices.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Set up application and implement the first API</h2>
+        <ul>
+          <li>Initialized Spring Boot application using Maven</li>
+          <li>Implemented <code>GET /api/v1/users</code> REST API</li>
+          <li>Followed layered architecture (Controller → Service → Repository)</li>
+          <li>Integrated MySQL using Spring Data JPA</li>
+        </ul>
+        <div class="skills">
+          <span class="skill-pill">Java</span>
+          <span class="skill-pill">Spring Boot</span>
+          <span class="skill-pill">REST APIs</span>
+          <span class="skill-pill">MySQL</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Secure API endpoints and implement register/login APIs</h2>
+        <ul>
+          <li>Implemented JWT authentication using Spring Security</li>
+          <li>Created Register & Login APIs</li>
+          <li>Secured endpoints using Bearer token authentication</li>
+          <li>Used BCrypt for password hashing</li>
+        </ul>
+        <div class="skills">
+          <span class="skill-pill">Spring Security</span>
+          <span class="skill-pill">JWT</span>
+          <span class="skill-pill">Authentication</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Implement APIs related to shopping cart</h2>
+        <ul>
+          <li>Designed Cart and CartItem entities</li>
+          <li>Implemented add/update/view cart APIs</li>
+          <li>Validated product stock and user ownership</li>
+        </ul>
+        <div class="skills">
+          <span class="skill-pill">JPA</span>
+          <span class="skill-pill">Transactions</span>
+          <span class="skill-pill">REST APIs</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Complete the checkout logic using TDD</h2>
+        <ul>
+          <li>Implemented checkout using Test-Driven Development</li>
+          <li>Wrote unit tests using JUnit and Mockito</li>
+          <li>Validated cart totals, stock, and order creation</li>
+        </ul>
+        <div class="skills">
+          <span class="skill-pill">TDD</span>
+          <span class="skill-pill">JUnit</span>
+          <span class="skill-pill">Mockito</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Deploy the QKart backend server</h2>
+        <ul>
+          <li>Configured cloud-hosted MySQL database</li>
+          <li>Deployed Spring Boot backend to Render </li>
+          <li>Enabled frontend-backend integration</li>
+        </ul>
+        <div class="skills">
+          <span class="skill-pill">Deployment</span>
+          <span class="skill-pill">Cloud</span>
+          <span class="skill-pill">MySQL</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
